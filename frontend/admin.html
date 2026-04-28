@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LuxeStays - Admin Control Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">
+      <i class="fa-solid fa-hotel"></i> LuxeStays
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="hotels.html">Hotels</a></li>
+      <li><a href="rooms.html">Rooms</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button id="adminBtn" class="nav-btn"><i class="fa-solid fa-crown"></i> Admin</button>
+      <button id="navAuthBtn" class="nav-btn">Profile</button>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <section class="admin-dashboard profile-container" style="padding: 0 8% 80px;">
+      <div class="glass-panel" style="padding: 50px; background: var(--card-bg); border-radius: 30px; border: 1px solid var(--glass-border);">
+        <h2 style="font-size: 2.8rem; font-weight: 800; margin-bottom: 40px;"><i class="fa-solid fa-shield-halved" style="color:var(--accent)"></i> Admin Control Center</h2>
+      
+      <!-- Management Grid -->
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 30px; margin-bottom: 50px;">
+        
+        <!-- Hotel Management Card -->
+        <div class="glass-panel" style="padding: 30px; background: rgba(15, 23, 42, 0.4);">
+          <h3 style="margin-bottom: 25px;"><i class="fa-solid fa-building"></i> Hotels Inventory</h3>
+          <ul id="hotelListAdmin" class="inventory-list">
+            <!-- Fetched hotels go here -->
+          </ul>
+          
+          <h4 style="margin-bottom: 20px; color: var(--accent); border-top: 1px solid var(--glass-border); padding-top: 20px;">Add/Edit Hotel Record</h4>
+          <form id="addHotelForm" style="display:flex; flex-direction:column; gap:15px;">
+            <input type="text" id="hotelName" placeholder="Hotel Name" class="auth-input" required>
+            <input type="text" id="hotelStreet" placeholder="Street Address" class="auth-input" required>
+            <input type="text" id="hotelCity" placeholder="City" class="auth-input" required>
+            <input type="number" id="hotelRating" placeholder="Initial Rating (1.0 - 5.0)" class="auth-input" step="0.1" max="5" min="1" required>
+            <div style="display:flex; flex-direction:column;">
+              <small style="color: var(--text-dim); margin-bottom: 5px;">Banner Image</small>
+              <input type="file" id="hotelImageFile" class="auth-input" accept="image/*">
+            </div>
+            <button type="submit" class="auth-btn">Save Hotel Record</button>
+          </form>
+        </div>
+
+        <!-- Room Management Card -->
+        <div class="glass-panel" style="padding: 30px; background: rgba(15, 23, 42, 0.4);">
+          <h3 style="margin-bottom: 25px;"><i class="fa-solid fa-bed"></i> Room Inventory</h3>
+          <ul id="roomListAdmin" class="inventory-list">
+             <!-- Fetched rooms go here -->
+          </ul>
+          
+          <h4 style="margin-bottom: 20px; color: var(--accent); border-top: 1px solid var(--glass-border); padding-top: 20px;">Initialize New Room Unit</h4>
+          <form id="addRoomForm" enctype="multipart/form-data" style="display:flex; flex-direction:column; gap:15px;">
+            <select id="roomHotelIdSelect" required class="auth-input">
+              <option value="">Select Hotel</option>
+            </select>
+            <input type="text" id="rType" placeholder="Room Type (e.g. Presidential Suite)" required class="auth-input">
+            <input type="number" id="rPrice" placeholder="Price per Night" required class="auth-input">
+            <div style="display:flex; flex-direction:column;">
+              <small style="color: var(--text-dim); margin-bottom: 5px;">Room Photos</small>
+              <input type="file" id="rImage" name="image" accept="image/*" required class="auth-input">
+            </div>
+            <button type="submit" class="auth-btn">Deploy Room</button>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- Bookings & Payment Logic -->
+      <div class="glass-panel" style="padding: 30px; background: rgba(15, 23, 42, 0.4);">
+          <h3 style="margin-bottom: 25px;"><i class="fa-solid fa-basket-shopping"></i> Global Booking Ledger</h3>
+          <div style="overflow-x:auto;">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Ref ID</th>
+                  <th>Customer</th>
+                  <th>Destination</th>
+                  <th>Schedule</th>
+                  <th>Revenue</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="adminBookingList">
+                <!-- Bookings injected here -->
+              </tbody>
+            </table>
+          </div>
+      </div>
+
+      <p id="adminMsg" style="margin-top: 25px; font-weight: 600; text-align: center;"></p>
+    </div>
+  </section>
+</main>
+
+  <!-- Edit Modals (Stylized) -->
+  <div id="editHotelModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" id="closeEditHotel">&times;</span>
+      <h2>Revise Hotel</h2>
+      <form id="editHotelForm" style="display:flex; flex-direction:column; gap:15px; margin-top: 20px;">
+        <input type="hidden" id="editHotelId">
+        <input type="text" id="editHName" placeholder="Hotel Name" required class="auth-input">
+        <input type="text" id="editHLoc" placeholder="Location" required class="auth-input">
+        <input type="number" step="0.1" max="5" id="editHRate" placeholder="Rating" class="auth-input">
+        <button type="submit" class="auth-btn">Finalize Update</button>
+      </form>
+      <p id="editHotelMsg" class="error-msg"></p>
+    </div>
+  </div>
+
+  <div id="editRoomModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" id="closeEditRoom">&times;</span>
+      <h2>Revise Room</h2>
+      <form id="editRoomForm" enctype="multipart/form-data" style="display:flex; flex-direction:column; gap:15px; margin-top: 20px;">
+        <input type="hidden" id="editRoomId">
+        <input type="number" id="editRHotelId" placeholder="Hotel ID" required class="auth-input">
+        <input type="text" id="editRType" placeholder="Room Type" required class="auth-input">
+        <input type="number" id="editRPrice" placeholder="Price/Night" required class="auth-input">
+        <small style="color:var(--text-dim)">Update Photo (Optional)</small>
+        <input type="file" id="editRImage" name="image" accept="image/*" class="auth-input">
+        <button type="submit" class="auth-btn">Confirm Modifications</button>
+      </form>
+      <p id="editRoomMsg" class="error-msg"></p>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-bottom">
+      &copy; 2026 LuxeStays. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

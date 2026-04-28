@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LuxeStays - Discover Hotels</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="logo">
+      <i class="fa-solid fa-hotel"></i> LuxeStays
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="hotels.html" class="active">Hotels</a></li>
+      <li><a href="rooms.html">Rooms</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button id="adminBtn" class="nav-btn" style="display:none;"><i class="fa-solid fa-crown"></i> Admin</button>
+      <button id="navAuthBtn" class="nav-btn">Sign In</button>
+    </div>
+  </nav>
+
+  <!-- Hotels Header -->
+  <header class="hero" style="height: 50vh;">
+    <div class="hero-content">
+      <h1>Explore Our Hotels</h1>
+      <p>Find the perfect destination and browse luxury accommodations across the globe.</p>
+    </div>
+  </header>
+
+  <div class="search-container">
+    <div class="search-bar">
+      <div class="input-group">
+        <i class="fa-solid fa-location-dot"></i>
+        <input type="text" id="searchInput" placeholder="Search by city or hotel name...">
+      </div>
+      <button id="searchBtn" class="search-btn">Find Hotels</button>
+    </div>
+  </div>
+
+  <!-- Hotels Grid -->
+  <section class="rooms-section">
+    <div class="section-header">
+      <h2>Curated Hotels</h2>
+      <p>Browse our handpicked luxury hotels worldwide</p>
+    </div>
+    <div id="hotelCards" class="rooms-grid">
+       <div class="loading-spinner">
+           <i class="fa-solid fa-circle-notch fa-spin"></i> Finding luxury hotels...
+       </div>
+    </div>
+  </section>
+
+  <!-- Auth Modal -->
+  <div id="loginModal" class="modal">
+    <div class="modal-content glass-panel">
+      <span class="close-modal" id="closeLogin">&times;</span>
+      <h2 id="authTitle">Welcome Back</h2>
+      <p id="authSubtitle">Sign in to access your profile and bookings.</p>
+      <form id="loginForm">
+        <input type="text" id="regName" placeholder="Full Name" style="display:none;" class="auth-input">
+        <input type="email" id="email" placeholder="Email" required class="auth-input">
+        <input type="password" id="password" placeholder="Password" required class="auth-input">
+        <button type="submit" id="authSubmitBtn" class="auth-btn">Sign In</button>
+        <p id="loginError" class="error-msg"></p>
+        <p style="margin-top:15px; font-size:0.95rem;">
+          <a href="#" id="toggleRegister" style="color:var(--accent-color); text-decoration:none; font-weight:600;">Register Account</a>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-bottom">
+      &copy; 2026 LuxeStays. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

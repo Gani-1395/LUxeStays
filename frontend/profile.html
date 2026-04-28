@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LuxeStays - Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">
+      <i class="fa-solid fa-hotel"></i> LuxeStays
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="rooms.html">Rooms</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button id="adminBtn" class="nav-btn" style="display:none;"><i class="fa-solid fa-crown"></i> Admin</button>
+      <button id="navAuthBtn" class="nav-btn"><i class="fa-solid fa-user"></i> Profile</button>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <section class="profile-container" style="padding: 0 8% 80px;">
+      <div class="glass-panel" style="padding: 50px; background: var(--card-bg); border-radius: 30px; border: 1px solid var(--glass-border);">
+        <h2 style="margin-bottom: 30px; font-size: 2.8rem; font-weight: 800;">Profile Dashboard</h2>
+        
+        <div id="profileDetails" class="profile-details" style="background: rgba(15, 23, 42, 0.4); border: 1px solid var(--glass-border); padding: 40px; border-radius: 25px; margin-bottom: 50px;">
+          <!-- Profile info here -->
+        </div>
+        
+        <h3 style="margin-bottom: 25px; font-size: 1.8rem; font-weight: 700;">Your Recent Bookings</h3>
+        <div id="profileBookings" class="bookings-list" style="margin-bottom: 40px; display: grid; gap: 20px;">
+          <!-- Bookings here -->
+        </div>
+        
+        <button id="logoutBtn" class="auth-btn" style="background: var(--error); width: auto; padding: 15px 40px; font-size: 1rem;">Log Out Account</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Feedback Modal -->
+  <div id="feedbackModal" class="modal">
+    <div class="modal-content glass-panel" style="max-width: 500px;">
+      <span class="close-modal" id="closeFeedback">&times;</span>
+      <h2 style="margin-bottom: 15px;">Share Your Experience</h2>
+      <p id="feedbackHotelName" style="color:var(--accent); font-weight:700; font-size: 1.2rem; margin-bottom: 20px;"></p>
+      <form id="feedbackForm" style="display:flex; flex-direction:column; gap:15px;">
+        <input type="hidden" id="fbHotelId">
+        <input type="hidden" id="fbBookingId">
+        <label style="color: var(--text-dim); font-size: 0.9rem; text-align: left;">Rating (1.0 - 5.0)</label>
+        <input type="number" step="0.1" max="5" min="1" id="fbRating" placeholder="e.g. 4.8" required class="auth-input">
+        <label style="color: var(--text-dim); font-size: 0.9rem; text-align: left;">Your thoughts</label>
+        <textarea id="fbComment" placeholder="Tell us about your stay..." required class="auth-input" style="resize:none; height:120px;"></textarea>
+        <button type="submit" class="auth-btn" style="padding: 18px;">Submit Feedback</button>
+        <p id="feedbackMsg" style="margin-top:10px; font-weight: 500;"></p>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-bottom">
+      &copy; 2026 LuxeStays. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
